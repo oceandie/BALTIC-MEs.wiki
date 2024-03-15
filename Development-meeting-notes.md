@@ -2,7 +2,7 @@ Thursday 14-03-2024 [@perpemberton](https://www.github.com/perpemberton), [@erik
 
 In this page we take note of the major topics, actions, comments etc. done in each meeting.
 
-### Thu 14-03-2024
+## Thu 14-03-2024
 
 * **results**: impact of TRIADS -> small (slightly worst)
 * **action**: generate a map (2D fields) from a climatology of the 3D speed in the Baltic where each i,j grid cells include the maximum value in the vertical -> should be used to justify our threshold for the spurious currents (5 cm/s).
