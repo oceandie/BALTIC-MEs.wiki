@@ -19,4 +19,29 @@ After a longer break due to Per's parental leave we are back on the MEs work aga
 
 * **discussion**: should we try to update the bathymetry, both for Zps and MEs? How should we average the high-res bathy data? Median is standard, but one could target other percentiles in certain regions; e.g. use depth of 25th percentile in the Sound region to better capture the narrow channels. Should we smooth the data and which method? Per has tried scipy's gaussian_filter and gcm-filter. Diego suggested using a Shapiro filter with one pass to only target small scale roughness. How should we handle the tuned bfr map for the new bathymetry? We might still need the high values in the channel to dampen tidal signal an too strong inflows.
 
-* **action**: 1) Diego will share Shaprio filter code. 2) Per will make new bathymetries: one based on median depth everywhere, and another based on median depth with additional Shapiro filter smoothening. 3) Erik will then make some test runs during summer and make diagnostics. We need to have volume transport through the Sounds as a diagnostics.
+* **action**: 1) Diego will share Shaprio filter code. 2) Per will make new bathymetries: one based on median depth everywhere, and another based on median depth with additional Shapiro filter smoothening. 3) Erik will then make some test runs during summer and make diagnostics. We need to have volume transport through the Sounds as a diagnostics. 
+
+## Fri 30-08-2024
+* Per have made a set of four new bathymetries with/without deeper Danish sounds and smoothing. 
+* Erik has made 20-year (1961-1980) test runs with the new bathys with/without tuned bottom friction. In total 8 runs.
+
+
+|Expname|domain_cfg|Bottom friction|Smoothing|Comment|  
+|---    |---     |---       |---      |---    |
+|ZPS_VEC_domcfg_v1_0_bfr_basic|domain_cfg.v1.0.nc|Basic|No|Median depth of EMODnet data|
+|ZPS_VEC_domcfg_v1_0_bfr_tuned|domain_cfg.v1.0.nc|Tuned|No|Median depth of EMODnet data|
+|ZPS_VEC_domcfg_v1_1_bfr_basic|domain_cfg.v1.1.nc|Basic|Yes (Shapiro one pass)|Median depth of EMODnet data|
+|ZPS_VEC_domcfg_v1_1_bfr_tuned|domain_cfg.v1.1.nc|Tuned|Yes (Shapiro one pass)|Median depth of EMODnet data|
+|ZPS_VEC_domcfg_v2_0_bfr_basic|domain_cfg.v2.0.nc|Basic|No|Median depth of EMODnet data except in the Sounds where depth=0.25 percentile is used (see Fig. 2)|
+|ZPS_VEC_domcfg_v2_0_bfr_tuned|domain_cfg.v2.0.nc|Tuned|No|Median depth of EMODnet data except in the Sounds where depth=0.25 percentile is used (see Fig. 2)|
+|ZPS_VEC_domcfg_v2_1_bfr_basic|domain_cfg.v2.1.nc|Basic|Yes (Shapiro one pass)|Median depth of EMODnet data except in the Sounds where depth=0.25 percentile is used|
+|ZPS_VEC_domcfg_v2_1_bfr_tuned|domain_cfg.v2.1.nc|Tuned|Yes (Shapiro one pass)|Median depth of EMODnet data except in the Sounds where depth=0.25 percentile is used|  
+ 
+* v1.0_basic experiment was selected to run 21 more years (1961-2001), and show promising results in term of BY15 deepwater salinity.
+* Now we have started a proper spinup+hindcast for v1.0_basic.
+* Diego reported that according to Gurvan the Hollingsworth correction should be used for regional models (which we dont). 
+* **Action:** perform sensitivity test with and without Hollingsworth correction.
+* **Discussion:** We should regenerate the MEs domain_cfg.nc with the new v1.0 bathymetry. In this process (and for the paper) it would be good if we had a climatology of currents in the model domain, e.g from reanalysis, one of our hindcast and/or observations. From this we can select a robust value of the maximum value of currents in the HPGE test. Right now we have used 5 cm/s, which might be too high?
+* **Action:** Erik and Diego will regenerate the MEs config from the new v1.0 bathy, start working on this after 16th of September when Diego is back from the States.
+* **Action:** Erik or Per will make a current climatology. Bottom currents and max current in water column.
+* **Next meeting** We could try to have a meeting at the end of September to follow up on the MEs upgrade.
