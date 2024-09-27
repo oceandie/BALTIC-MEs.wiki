@@ -55,6 +55,6 @@ After a longer break due to Per's parental leave we are back on the MEs work aga
 * **Actions**: Erik will run another iteration of the HPGE test and discuss results with Diego.
 * **Actions**: Once the domain_cfg.nc is done Erik and Per will discuss how to run a test and/or start hindcast.
 * **Actions**: Per and/or Sam will adapt Erik's analysis tool to read COPERNICUS INSITU_{BAL,NWS}_PHYBGCWAV_DISCRETE_MYNRT_013_032 datasets for sea level stations.
-* **Actions**: Per and/or Sam and/or Erik will adapt Erik's analysis tool to only center (remove mean) in sea level analysis. The harmonics will not be moved. But we keep the harmonic analysis.
+* **Actions**: Per and/or Sam and/or Erik will adapt Erik's analysis tool to only center (remove mean) in sea level analysis. The harmonics will not be removed before computing error metrics. But we keep the harmonic analysis.
 * **Actions**: Per and/or Sam will look for long-term S/T stations in the North Sea to include in Erik's analysis.
 * **Next meeting**: in 3-4 weeks (mid October) time when we have a new hindcast with the updated MEs config.
