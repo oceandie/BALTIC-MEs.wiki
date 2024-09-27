@@ -49,11 +49,12 @@ After a longer break due to Per's parental leave we are back on the MEs work aga
 ## Fri 27-09-2024
 * Per showed ~10 figures compiled for the manuscript and discussed what more will be added.
 * **Results**: from a zps-hindcast with the new EMODnet bathymetry (v1.0 basic above) showed quite good results compared to old zps simulations. A new bathymetry and constant bottom roughness length scale give similar performance as old bathymetry and tuned 2d bottom roughness length scale map. Deepwater temperatures unsurprisingly a bit colder.
-* **Results**: Hollingsworth test showed some impact (increase) on deepwater salinity at BY15, although it might be within the numerical variability om the model. Hollingsworth correction - gives a proper discretization of the Coriolis term in momentum eqn. We decided it might not be necessary for us to use it.
+* **Results**: Hollingsworth test showed some impact (increase) on deepwater salinity at BY15, although it might be within the numerical variability of the model. Hollingsworth correction - gives a proper discretization of the Coriolis term in momentum eqn. We decided it might not be necessary for us to use it.
 * **Results**: Erik has done a few more iterations with the HPGE test to create a new bathy. v2.2 was still running away in u_max and another iteration with lower threshold (1 cm/s) is needed.
-* Per showed, and we discussed, the sea level analysis and problems with removing the harmonics in the North Sea.
+* Per showed the sea level analysis and problems with removing the harmonics in the North Sea.
 * **Actions**: Erik will run another iteration of the HPGE test and discuss results with Diego.
 * **Actions**: Once the domain_cfg.nc is done Erik and Per will discuss how to run a test and/or start hindcast.
 * **Actions**: Per and/or Sam will adapt Erik's analysis tool to read COPERNICUS INSITU_{BAL,NWS}_PHYBGCWAV_DISCRETE_MYNRT_013_032 datasets for sea level stations.
+* **Actions**: Per and/or Sam and/or Erik will adapt Erik's analysis tool to only center (remove mean) in sea level analysis. The harmonics will not be moved. But we keep the harmonic analysis.
 * **Actions**: Per and/or Sam will look for long-term S/T stations in the North Sea to include in Erik's analysis.
 * **Next meeting**: in 3-4 weeks (mid October) time when we have a new hindcast with the updated MEs config.
